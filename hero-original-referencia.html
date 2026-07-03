@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Original (antes de hoy) · Swissintell</title>
+<link rel="preconnect" href="https://fonts.cdnfonts.com">
+<link href="https://fonts.cdnfonts.com/css/calibri" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#E01A27;--red-glow:rgba(224,26,39,.45);--red-light:#f08080;--navy:#0d1b35;--muted:#8a96aa;--white:#fff;--radius:8px}
+body{font-family:'Calibri','Segoe UI',Arial,sans-serif;line-height:1.6;color:#fff;-webkit-font-smoothing:antialiased}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;color:#fff}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(180,30,30,.22) 0%,transparent 60%),linear-gradient(135deg,#0d1b35 0%,#162040 50%,#1a0a0a 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 100% 70% at 50% 50%,black 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 100% 70% at 50% 50%,black 30%,transparent 80%)}
+.hero-img-left,.hero-img-right{position:absolute;top:0;bottom:0;width:45%;background-size:cover;background-position:center;z-index:0}
+.hero-img-left{left:0;background-image:url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80');mask-image:linear-gradient(to right,rgba(0,0,0,.35) 0%,transparent 80%);-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.35) 0%,transparent 80%);opacity:.45}
+.hero-img-right{right:0;background-image:url('https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80');mask-image:linear-gradient(to left,rgba(0,0,0,.4) 0%,transparent 75%);-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,.4) 0%,transparent 75%);opacity:.4}
+.swiss-cross{position:absolute;top:18%;right:25%;width:280px;height:280px;opacity:.025;z-index:0;animation:cross-drift 40s ease-in-out infinite}
+.swiss-cross svg{width:100%;height:100%}
+@keyframes cross-drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,-20px) rotate(3deg)}}
+.globe-wrap{position:absolute;top:42%;right:6%;transform:translateY(-50%);width:400px;height:400px;perspective:1200px;z-index:1}
+.globe-sphere{width:100%;height:100%;transform-style:preserve-3d;animation:gspin 30s linear infinite;position:relative}
+.g-ring{position:absolute;inset:0;border:1.5px solid rgba(224,26,39,.18);border-radius:50%}
+.globe-dot{position:absolute;width:6px;height:6px;background:var(--red);border-radius:50%;box-shadow:0 0 14px var(--red-glow)}
+@keyframes gspin{from{transform:rotateX(18deg) rotateY(0)}to{transform:rotateX(18deg) rotateY(360deg)}}
+.hero-content{position:relative;z-index:5;max-width:620px;margin-right:auto}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(224,26,39,.12);border:1px solid rgba(224,26,39,.35);border-radius:100px;padding:.35rem 1rem;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red-light);font-weight:600;margin-bottom:1.5rem}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;box-shadow:0 0 10px var(--red-glow)}
+.hero h1{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.25rem}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:1.125rem;color:rgba(255,255,255,.68);max-width:540px;margin-bottom:2.25rem;line-height:1.7}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--red);color:#fff;padding:.75rem 1.75rem;border-radius:8px;font-size:.875rem;font-weight:600;text-decoration:none}
+.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.3);color:#fff;padding:.65rem 1.5rem;border-radius:8px;font-size:.875rem;text-decoration:none}
+.note{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:#E01A27;color:#fff;padding:.5rem 1.25rem;border-radius:100px;font-size:.75rem;font-weight:700;letter-spacing:.08em;z-index:99}
+</style></head>
+<body>
+<div class="note">HERO ORIGINAL — antes de los cambios de hoy</div>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img-left"></div>
+  <div class="hero-img-right"></div>
+  <div class="hero-grid"></div>
+  <div class="swiss-cross"><svg viewBox="0 0 100 100" fill="white"><rect x="42" y="15" width="16" height="70" rx="2"/><rect x="15" y="42" width="70" height="16" rx="2"/></svg></div>
+  <div class="globe-wrap"><div class="globe-sphere">
+    <div class="g-ring" style="transform:rotateY(0deg)"></div>
+    <div class="g-ring" style="transform:rotateY(36deg)"></div>
+    <div class="g-ring" style="transform:rotateY(72deg)"></div>
+    <div class="g-ring" style="transform:rotateY(108deg)"></div>
+    <div class="g-ring" style="transform:rotateY(144deg)"></div>
+  </div>
+  <div class="globe-dot" style="top:22%;left:58%"></div>
+  <div class="globe-dot" style="top:62%;left:32%"></div>
+  <div class="globe-dot" style="top:38%;left:80%"></div></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">20 Years of Intelligence · 2006–2026</div>
+      <h1>The reference network for<br><em>intelligence professionals</em><br>in Switzerland</h1>
+      <p>A nonprofit association of 350+ senior professionals in strategic intelligence, cybersecurity, geopolitics and competitive intelligence.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Become a Member →</a>
+        <a href="#" class="btn-ghost">📅 Upcoming Events</a>
+      </div>
+    </div>
+  </div>
+</section>
+</body></html>

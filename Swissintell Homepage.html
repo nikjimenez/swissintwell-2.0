@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swissintell — Mockup Redesign 2026</title>
+
+  <!-- Calibri loaded from public CDN (fontsforweb.com mirror) with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.cdnfonts.com">
+  <link href="https://fonts.cdnfonts.com/css/calibri" rel="stylesheet">
+
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      /* Brand */
+      --red:    #E01A27;
+      --red2:   #B8101C;
+      --red-glow: rgba(224,26,39,.45);
+      --red-soft: rgba(224,26,39,.10);
+      --red-border: rgba(224,26,39,.25);
+      /* Navy (dark sections) */
+      --navy:   #0d1b35;
+      --navy2:  #162040;
+      --navy3:  #1a2744;
+      --border: #222f4a;
+      --card:   #131f38;
+      /* Light (content sections) */
+      --light-bg: #f8f9fb;
+      --light-card: #ffffff;
+      --light-border: #dde1e9;
+      --light-muted: #6b7280;
+      --light-text: #111827;
+      /* Shared */
+      --white:  #ffffff;
+      --muted:  #8a96aa;
+      --fs-xs:  0.75rem;
+      --fs-sm:  0.875rem;
+      --fs-base: 1rem;
+      --fs-lg:  1.125rem;
+      --fs-xl:  1.375rem;
+      --fs-2xl: 1.75rem;
+      --fs-3xl: 2.5rem;
+      --fs-4xl: 3.5rem;
+      --radius: 6px;
+      --max:    1200px;
+
+      /* Tag colors (systematic) */
+      --tag-cyber-bg: rgba(224,26,39,.1);
+      --tag-cyber-border: rgba(224,26,39,.3);
+      --tag-cyber-text: #ff6b76;
+      --tag-geo-bg: rgba(70,130,200,.1);
+      --tag-geo-border: rgba(70,130,200,.3);
+      --tag-geo-text: #7ab3e8;
+      --tag-econ-bg: rgba(180,140,20,.1);
+      --tag-econ-border: rgba(180,140,20,.3);
+      --tag-econ-text: #d4b85a;
+      --tag-tech-bg: rgba(120,80,200,.1);
+      --tag-tech-border: rgba(120,80,200,.3);
+      --tag-tech-text: #a78cd8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Calibri', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--light-bg);
+      color: var(--light-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    svg { display: block; }
+
+    /* ── Utility ── */
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+    .label {
+      font-size: var(--fs-xs);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Generic icon sizing */
+    .icon { width: 18px; height: 18px; stroke-width: 1.75; flex-shrink: 0; }
+    .icon-sm { width: 14px; height: 14px; stroke-width: 1.75; flex-shrink: 0; }
+    .icon-lg { width: 22px; height: 22px; stroke-width: 1.75; flex-shrink: 0; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--red);
+      color: var(--white);
+      padding: .75rem 1.75rem;
+      border-radius: var(--radius);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      letter-spacing: .04em;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 2px 8px rgba(224,26,39,.25);
+    }
+    .btn-primary:hover {
+      background: var(--red2);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(224,26,39,.4);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border: 1px solid rgba(255,255,255,.3);
+      color: var(--white);
+      padding: .65rem 1.5rem;
+      border-radius: var(--radius);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+    .btn-ghost-light {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border: 1px solid var(--light-border);
+      color: var(--light-text);
+      padding: .65rem 1.5rem;
+      border-radius: var(--radius);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, color .2s;
+    }
+    .btn-ghost-light:hover { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--navy2);
+      border-bottom: 1px solid var(--border);
+      padding: .45rem 0;
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar-left { display: inline-flex; align-items: center; gap: .5rem; }
+    .topbar a { color: var(--muted); transition: color .15s; }
+    .topbar a:hover { color: var(--white); }
+    .lang-switcher { display: flex; gap: .4rem; align-items: center; }
+    .lang-switcher a {
+      padding: .15rem .5rem;
+      border-radius: 3px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      transition: background .15s, color .15s;
+    }
+    .lang-switcher a.active {
+      color: var(--white);
+      background: var(--red);
+    }
+    .lang-switcher a:not(.active):hover { background: rgba(255,255,255,.08); color: var(--white); }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,27,53,.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      color: var(--white);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 1rem 2rem;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      color: var(--red);
+      transition: opacity .2s;
+    }
+    .logo:hover { opacity: .85; }
+    .logo-svg {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+    .logo-footer .logo-svg { height: 32px; }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav-links a {
+      font-size: var(--fs-sm);
+      color: rgba(255,255,255,.75);
+      transition: color .15s;
+      position: relative;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--red);
+      transition: width .2s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { display: flex; gap: .75rem; align-items: center; flex-shrink: 0; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: var(--white);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(180,30,30,.22) 0%, transparent 60%),
+        linear-gradient(135deg, #0d1b35 0%, #162040 50%, #1a0a0a 100%);
+    }
+    .hero-photo {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 55%;
+      background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: .55;
+      mask-image: linear-gradient(to left, black 30%, transparent 95%);
+      -webkit-mask-image: linear-gradient(to left, black 30%, transparent 95%);
+      z-index: 0;
+    }
+    .hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13,27,53,.3) 0%, rgba(13,27,53,.55) 100%);
+    }
+    @media (max-width: 960px) {
+      .hero-photo { display: none; }
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 100% 70% at 50% 50%, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 100% 70% at 50% 50%, black 30%, transparent 80%);
+    }
+    /* Decorative radar rings (right side) - complements the logo's constellation */
+    .hero-radar {
+      position: absolute;
+      top: 50%;
+      right: -6%;
+      transform: translateY(-50%);
+      width: 720px;
+      height: 720px;
+      pointer-events: none;
+      opacity: .5;
+      z-index: 1;
+    }
+    .hero-radar svg { width: 100%; height: 100%; }
+    .hero-radar .ring {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 1;
+      opacity: .25;
+    }
+    .hero-radar .ring-dashed {
+      fill: none;
+      stroke: rgba(255,255,255,.15);
+      stroke-width: 1;
+      stroke-dasharray: 2 4;
+    }
+    .hero-radar .radar-dot {
+      fill: var(--red);
+      filter: drop-shadow(0 0 8px var(--red-glow));
+    }
+    .hero-radar .cross-line {
+      stroke: rgba(255,255,255,.08);
+      stroke-width: 1;
+    }
+    @keyframes radar-pulse {
+      0%, 100% { opacity: .25; }
+      50% { opacity: .6; }
+    }
+    @keyframes pulse-node {
+      0%, 100% { opacity: .7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .hero-radar .ring:nth-child(1) { animation: radar-pulse 4s ease-in-out infinite; }
+    .hero-radar .ring:nth-child(2) { animation: radar-pulse 4s ease-in-out infinite .8s; }
+    .hero-radar .ring:nth-child(3) { animation: radar-pulse 4s ease-in-out infinite 1.6s; }
+    .hero-radar .ring:nth-child(4) { animation: radar-pulse 4s ease-in-out infinite 2.4s; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin-right: auto;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: rgba(224,26,39,.12);
+      border: 1px solid rgba(224,26,39,.35);
+      border-radius: 100px;
+      padding: .35rem 1rem;
+      font-size: var(--fs-xs);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #ef8a8a;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--red-glow);
+    }
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, var(--fs-4xl));
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--red);
+      position: relative;
+    }
+    .hero h1 em::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -.08em;
+      height: 3px;
+      background: var(--red);
+      opacity: .3;
+    }
+    .hero p {
+      font-size: var(--fs-lg);
+      color: rgba(255,255,255,.68);
+      max-width: 560px;
+      margin-bottom: 2.25rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      z-index: 2;
+      font-weight: 600;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      color: var(--white);
+      position: relative;
+    }
+    .stats-bar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+      opacity: .5;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      padding: 1.75rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      transition: background .2s;
+    }
+    .stat-item:hover { background: rgba(224,26,39,.04); }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-size: var(--fs-3xl);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-number span { color: var(--red); }
+    .stat-label {
+      font-size: var(--fs-xs);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .5rem;
+      font-weight: 600;
+    }
+
+    /* ── SECTIONS shared ── */
+    section { padding: 5rem 0; }
+    .section-header { margin-bottom: 3rem; }
+    .section-header h2 {
+      font-size: var(--fs-3xl);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin-top: .5rem;
+    }
+    /* light context overrides */
+    .events-section .section-header h2,
+    .verticals-section .section-header h2,
+    .press-section .section-header h2 { color: var(--light-text); }
+    .events-section .section-header p,
+    .verticals-section .section-header p,
+    .press-section .section-header p { color: var(--light-muted); }
+    .section-header p {
+      color: var(--muted);
+      margin-top: .75rem;
+      font-size: var(--fs-base);
+    }
+    .section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    /* ── EVENTS ── */
+    .events-section { background: var(--light-bg); color: var(--light-text); }
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .event-card {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .event-card:hover {
+      border-color: rgba(224,26,39,.35);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(13,27,53,.12);
+    }
+    .event-card-img {
+      height: 180px;
+      background: linear-gradient(135deg, #1e2f52, #2a1a1a);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      position: relative;
+      overflow: hidden;
+      color: rgba(255,255,255,.95);
+    }
+    .event-card-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13,27,53,.15) 0%, rgba(13,27,53,.75) 100%);
+    }
+    .event-card-img svg.event-icon-overlay {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 22px; height: 22px;
+      stroke-width: 1.75;
+      color: rgba(255,255,255,.85);
+      z-index: 2;
+      background: rgba(13,27,53,.55);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      padding: 8px;
+      box-sizing: content-box;
+    }
+    .event-card-img .event-tag {
+      position: absolute;
+      top: .75rem;
+      left: .75rem;
+      background: var(--red);
+      color: var(--white);
+      font-size: var(--fs-xs);
+      padding: .25rem .7rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 700;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+    .event-card-body { padding: 1.5rem 1.25rem 1.25rem; }
+    .event-date {
+      font-size: var(--fs-xs);
+      color: var(--red);
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+    .event-card-body h3 {
+      font-size: var(--fs-base);
+      font-weight: 700;
+      margin-bottom: .5rem;
+      line-height: 1.3;
+      color: var(--light-text);
+    }
+    .event-card-body p { font-size: var(--fs-sm); color: var(--light-muted); }
+    .event-meta {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--light-border);
+      font-size: var(--fs-xs);
+      color: var(--light-muted);
+      flex-wrap: wrap;
+    }
+    .event-meta span { display: inline-flex; align-items: center; gap: .35rem; }
+    .event-meta a { color: var(--red); font-weight: 600; margin-left: auto; }
+    .event-meta a:hover { text-decoration: underline; }
+    .event-meta .icon-sm { stroke: currentColor; }
+    .event-meta-sep { color: var(--light-border); }
+
+    /* ── FEATURED EVENT (wide) ── */
+    .event-card.featured {
+      grid-column: span 3;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      margin-bottom: .5rem;
+    }
+    .event-card.featured .event-card-img { height: 100%; min-height: 240px; }
+    .event-card.featured .event-card-img svg.event-icon-overlay { width: 26px; height: 26px; top: 1.25rem; right: 1.25rem; }
+    .event-card.featured .event-card-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .event-card.featured h3 { font-size: var(--fs-2xl); }
+    .event-card.featured p { font-size: var(--fs-base); margin-top: .25rem; }
+
+    /* ── VERTICALS ── */
+    .verticals-section { background: var(--white); color: var(--light-text); }
+    .verticals-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--light-border);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(13,27,53,.06);
+    }
+    .vertical-item {
+      background: var(--light-card);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: background .2s;
+      cursor: pointer;
+      position: relative;
+    }
+    .vertical-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--red);
+      transform: scaleY(0);
+      transition: transform .2s ease;
+      transform-origin: top;
+    }
+    .vertical-item:hover { background: #fef5f5; }
+    .vertical-item:hover::after { transform: scaleY(1); }
+    .vertical-icon {
+      width: 44px; height: 44px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+      flex-shrink: 0;
+      transition: background .2s, transform .2s;
+    }
+    .vertical-icon svg { width: 22px; height: 22px; stroke-width: 1.75; }
+    .vertical-item:hover .vertical-icon {
+      background: var(--red);
+      color: var(--white);
+      transform: scale(1.05);
+    }
+    .vertical-name {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--light-text);
+    }
+    .vertical-count {
+      font-size: var(--fs-xs);
+      color: var(--light-muted);
+      margin-top: .2rem;
+      font-weight: 500;
+    }
+
+    /* ── MEMBERS AREA CTA ── */
+    .members-section {
+      background: linear-gradient(135deg, #0d1b35 0%, #1a0d0d 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .members-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+      opacity: .4;
+    }
+    .members-section::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -15%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(224,26,39,.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .members-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .members-text h2 {
+      font-size: var(--fs-3xl);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin-top: .5rem;
+      margin-bottom: 1rem;
+    }
+    .members-text h2 em {
+      font-style: normal;
+      color: var(--red);
+    }
+    .members-text p { color: rgba(255,255,255,.65); margin-bottom: 1.5rem; font-size: var(--fs-lg); }
+    .members-perks { list-style: none; display: flex; flex-direction: column; gap: .85rem; margin-bottom: 2rem; }
+    .members-perks li {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      font-size: var(--fs-sm);
+      color: rgba(255,255,255,.85);
+    }
+    .perk-dot {
+      width: 20px; height: 20px;
+      background: rgba(224,26,39,.18);
+      border: 1px solid var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+    .perk-dot svg { width: 11px; height: 11px; stroke: var(--red); stroke-width: 3; }
+
+    /* Members resource card */
+    .members-card {
+      background: rgba(19,31,56,.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow:
+        0 8px 32px rgba(0,0,0,.3),
+        inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .members-card-photo {
+      height: 140px;
+      background-image:
+        linear-gradient(180deg, rgba(13,27,53,.2) 0%, rgba(13,27,53,.85) 100%),
+        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem 1.75rem;
+    }
+    .members-card-photo-label {
+      font-size: var(--fs-xs);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.9);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .members-card-photo-label::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--red-glow);
+    }
+    .members-card-inner { padding: 1.75rem; }
+    .members-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .members-card-head h3 {
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      color: var(--white);
+    }
+    .price-badge {
+      background: var(--red);
+      color: var(--white);
+      padding: .35rem .85rem;
+      border-radius: 100px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: .04em;
+      box-shadow: 0 2px 12px rgba(224,26,39,.35);
+    }
+    .resource-list { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.25rem; }
+    .resource-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .85rem 1rem;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: var(--fs-sm);
+      transition: background .2s;
+    }
+    .resource-item:hover { background: rgba(255,255,255,.05); }
+    .resource-icon {
+      width: 38px; height: 38px;
+      background: rgba(224,26,39,.1);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+    .resource-icon svg { width: 18px; height: 18px; stroke-width: 1.75; }
+    .resource-item > div:not(.lock-overlay) {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .15rem;
+      min-width: 0;
+    }
+    .resource-item strong { color: var(--white); font-weight: 600; font-size: var(--fs-sm); }
+    .resource-item span { font-size: var(--fs-xs); color: var(--muted); }
+    .lock-overlay {
+      color: var(--muted);
+      font-size: 1rem;
+      opacity: .7;
+    }
+    .lock-overlay svg { width: 16px; height: 16px; }
+
+    /* ── PRESS REVIEW ── */
+    .press-section { background: var(--light-bg); color: var(--light-text); }
+    .press-grid {
+      display: grid;
+      grid-template-columns: 2.5fr 1fr;
+      gap: 2.5rem;
+    }
+    .press-main { display: flex; flex-direction: column; gap: 0; }
+    .press-item {
+      display: grid;
+      grid-template-columns: 110px 140px 1fr;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--light-border);
+      transition: background .2s;
+    }
+    .press-thumb {
+      width: 140px;
+      height: 90px;
+      border-radius: var(--radius);
+      background-size: cover;
+      background-position: center;
+      background-color: #e5e7eb;
+      border: 1px solid var(--light-border);
+    }
+    @media (max-width: 720px) {
+      .press-item { grid-template-columns: 1fr; }
+      .press-thumb { width: 100%; height: 140px; }
+    }
+    .press-item:first-child { padding-top: 0; }
+    .press-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .press-tag-col { padding-top: .2rem; }
+    .press-tag {
+      display: inline-block;
+      font-size: var(--fs-xs);
+      padding: .25rem .7rem;
+      background: var(--tag-cyber-bg);
+      border: 1px solid var(--tag-cyber-border);
+      color: var(--red2);
+      border-radius: 3px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .press-tag.tag-geo {
+      background: var(--tag-geo-bg);
+      border-color: var(--tag-geo-border);
+      color: #3d6fa8;
+    }
+    .press-tag.tag-econ {
+      background: var(--tag-econ-bg);
+      border-color: var(--tag-econ-border);
+      color: #a88a1e;
+    }
+    .press-tag.tag-tech {
+      background: var(--tag-tech-bg);
+      border-color: var(--tag-tech-border);
+      color: #7a5fb3;
+    }
+    .press-body h4 {
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      margin-bottom: .35rem;
+      line-height: 1.35;
+      color: var(--light-text);
+      transition: color .15s;
+    }
+    .press-item:hover .press-body h4 { color: var(--red); cursor: pointer; }
+    .press-body p { font-size: var(--fs-sm); color: var(--light-muted); margin-bottom: .5rem; }
+    .press-date {
+      font-size: var(--fs-xs);
+      color: var(--light-muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .press-sidebar {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      align-self: flex-start;
+      box-shadow: 0 1px 3px rgba(13,27,53,.04);
+    }
+    .press-sidebar h3 {
+      font-size: var(--fs-sm);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--light-muted);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .sidebar-topics { display: flex; flex-direction: column; gap: .15rem; }
+    .topic-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .55rem .75rem;
+      font-size: var(--fs-sm);
+      color: var(--light-text);
+      border-radius: var(--radius);
+      font-weight: 500;
+      transition: background .15s, color .15s;
+    }
+    .topic-link:hover { background: var(--red-soft); color: var(--red); }
+    .topic-count {
+      font-size: var(--fs-xs);
+      color: var(--light-muted);
+      background: var(--light-bg);
+      padding: .15rem .5rem;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .topic-link:hover .topic-count { background: var(--white); color: var(--red); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter-section {
+      background: var(--navy);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(13,27,53,.92) 0%, rgba(13,27,53,.75) 60%, rgba(13,27,53,.5) 100%),
+        url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center right;
+      pointer-events: none;
+    }
+    .newsletter-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(224,26,39,.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .newsletter-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .newsletter-text h3 {
+      font-size: var(--fs-2xl);
+      font-weight: 800;
+      margin-top: .5rem;
+      margin-bottom: .5rem;
+      letter-spacing: -.02em;
+    }
+    .newsletter-text p { color: rgba(255,255,255,.65); font-size: var(--fs-base); }
+    .newsletter-form {
+      display: flex;
+      gap: .5rem;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: .35rem;
+      transition: border-color .2s;
+    }
+    .newsletter-form:focus-within { border-color: var(--red); }
+    .newsletter-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--white);
+      padding: .75rem 1rem;
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      outline: none;
+    }
+    .newsletter-form input::placeholder { color: var(--muted); }
+
+    /* ── PARTNERS ── */
+    .partners-section {
+      background: var(--light-bg);
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--light-border);
+    }
+    .partners-section h4 {
+      text-align: center;
+      font-size: var(--fs-xs);
+      color: var(--light-muted);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+      font-weight: 700;
+    }
+    .partners-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+    }
+    .partner-logo {
+      padding: .85rem 1.5rem;
+      background: var(--white);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--light-muted);
+      letter-spacing: .02em;
+      transition: color .2s, border-color .2s, transform .2s;
+    }
+    .partner-logo:hover {
+      color: var(--red);
+      border-color: var(--red-border);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: var(--white);
+      padding: 4rem 0 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand p {
+      color: var(--muted);
+      font-size: var(--fs-sm);
+      max-width: 320px;
+      margin-top: 1rem;
+    }
+    .footer-col h5 {
+      font-size: var(--fs-xs);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .footer-links a {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      transition: color .15s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+    .social-links { display: flex; gap: .5rem; }
+    .social-link {
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: all .2s;
+    }
+    .social-link:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .social-link svg { width: 15px; height: 15px; stroke-width: 2; }
+
+    /* ── MOCKUP NOTE ── */
+    .mockup-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--red);
+      color: var(--white);
+      padding: .6rem 1.1rem;
+      border-radius: 100px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 24px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.1);
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .mockup-banner::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--white);
+      border-radius: 50%;
+      animation: pulse-node 2s ease-in-out infinite;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .events-grid { grid-template-columns: 1fr; }
+      .event-card.featured { grid-template-columns: 1fr; grid-column: span 1; }
+      .verticals-grid { grid-template-columns: repeat(2, 1fr); }
+      .members-inner, .newsletter-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .press-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(1), .stat-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .hero-radar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG icon library (inlined for single-file mockup) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-swissintell-logo" viewBox="0 0 632.03 144.2">
+<g>
+    <path fill="currentColor" d="M608.75,99.01c-2.44,1.12-5.03-.67-5.72-3.13-1.35-4.89.73-10.35,4.85-13.37,1.66-1.22,4.25-1.38,5.73.13,1.22,1.25,1.63,3.36,1.89,5.11,1-3.62,2.44-6.88,4.39-9.96-7.54-4.49-5.02-18.81-.58-19.67.81-.16,2.48.64,2.93,1.38l2.06,3.43c.18-3.6-.49-6.73,2.04-9.76,1.98,1.24,2.69,3.44,3.57,5.86l-.43-9.59c1.98,5.91,2.58,11.29,2.56,17.47l-1.4-3.33-.81,7.97,1.24,5.39c.5,2.16.35,4.11-.6,5.69-1.71,2.86-1.05,6.47-4.36,9.11l-1.16-4.53c-1.06,2.82-2.06,5.3-3.78,7.48-1,1.26-3.51,1.71-4.45.14-.86-1.46-1.17-3.51-1.39-5.13-.82,3.94-2.69,7.53-6.57,9.32Z"/>
+    <path fill="currentColor" d="M595.55,82.91c-3.42,1.58-7.22-.48-8.63-3.45-2.82-5.95,1.56-12.31,5.92-12.83,2.07-.25,4.38.48,5.8,2.1,3.84,4.39,2.5,11.61-3.09,14.19Z"/>
+    <path fill="currentColor" d="M594.04,101.54c-3.93,1.09-7.36-1.54-7.69-5.29-.37-4.29,2.09-8.31,6.03-10.06,1.78-.79,4.19-.78,5.8.24,1.21.77,2.65,2.52,2.9,4.41.61,4.69-2.3,9.39-7.03,10.7Z"/>
+    <path fill="currentColor" d="M612.62,78.69c-1.08,1.36-2.71,2.26-4.01,2.32-1.48.07-3.2-.85-4.24-2.23-3.16-4.19-3.01-10.28.49-14.21,1.09-1.22,2.79-1.97,4.27-1.9,1.21.06,2.92,1.1,3.81,2.39,2.78,4,2.83,9.64-.32,13.63Z"/>
+    <path fill="currentColor" d="M596.59,60.8c-1.99,3.51-6.13,3.95-9.07,1.67-2.23-1.73-3.49-4.07-3.52-6.82-.03-2.4,1.01-5.23,3.43-6.62,2.94-1.69,6.42-.24,8.28,2.36,1.99,2.77,2.67,6.24.88,9.41Z"/>
+    <path fill="currentColor" d="M572.28,102.47c-2.75-1.14-3.9-3.81-3.81-6.2.1-2.67,1.5-5.04,3.9-6.46,2.85-1.69,6.34-1.61,8.62.56,2.42,2.31,2.76,5.85.84,8.92s-5.92,4.68-9.54,3.18Z"/>
+    <path fill="currentColor" d="M610.83,57.16c-.32,1.81-1.86,3.48-3.01,3.92-1.76.68-3.93.25-5.3-1.07-5.21-5.04-4.35-13.53-.33-14.9,4.5-1.54,9.86,5.24,8.64,12.05Z"/>
+    <path fill="currentColor" d="M580.64,56.65c.89,3.52-.93,6.73-3.61,7.87-3.45,1.46-6.86-.13-8.48-3.36-1.95-3.87-.27-8.97,4.21-10.04,3.67-.87,6.96,1.93,7.88,5.54Z"/>
+    <path fill="currentColor" d="M590.36,117.31c-1.8.41-3.73-.32-4.66-1.35-.85-.94-1.26-3-.78-4.48,1.9-5.94,9.04-9.34,12.55-6.15.83.76,1.41,2.85,1.07,4.11-1.04,3.88-4.01,6.92-8.18,7.86Z"/>
+    <path fill="currentColor" d="M557.41,84.32c-3.8.27-6.49-2.82-6.79-5.99-.33-3.52,2.15-6.93,5.87-7.2s6.57,2.61,6.84,5.87c.3,3.58-1.87,7.03-5.92,7.32Z"/>
+    <path fill="currentColor" d="M555.65,102.74c-2.54-.51-4.39-2.57-4.89-4.38-.73-2.62.19-5.13,2.24-6.69,2.52-1.9,5.61-1.9,7.95-.07s3.15,4.81,2.02,7.33-3.99,4.48-7.33,3.81Z"/>
+    <path fill="currentColor" d="M615.23,41.49c6.98,5.72,6.47,15.48,2.89,16.44-5.38,1.44-10.57-13.84-5.82-16.76.59-.36,2.35-.15,2.93.32Z"/>
+    <path fill="currentColor" d="M620.85,103.07c-1.63,3.61-4.94,8.77-7.88,8.69-2.07-.06-.89-8.58,4.97-14.5.83-.84,2.64-1.48,3.78-1.14.3,1.88.13,3.78-.13,5.67,1.8-3.46,2.5-7.99,6.29-10.56-.88,6.31-3.38,11.9-7.33,16.57-.08-1.75.12-3.08.29-4.74Z"/>
+    <path fill="currentColor" d="M580.57,114.54c-1.84,2.98-4.91,4.37-8.29,4.01-1.28-.14-2.93-1.19-3.52-2.08-.82-1.23-1.03-3.21-.43-4.6,1.57-3.64,5.29-5.55,9.18-4.79,1.54.3,3.07,1.51,3.49,2.66.55,1.49.48,3.32-.44,4.8Z"/>
+    <path fill="currentColor" d="M612.3,104.08c-1.13,7.45-8.09,12.57-10.9,10.67-3.37-2.28-.6-10.59,6.36-14.21.72-.38,2.63-.21,3.29.21.75.48,1.41,2.25,1.25,3.33Z"/>
+    <path fill="currentColor" d="M591.79,41.49c-.65,3.22-3.62,4.2-6.2,3.14-3.91-1.61-6.01-6.19-4.77-10.25.64-2.1,2.78-3.24,5-2.47,3.75,1.3,6.79,5.51,5.96,9.59Z"/>
+    <path fill="currentColor" d="M561.05,54.52c1.71,2.08,2.2,4.63,1.02,6.92-.98,1.89-3.08,3.67-5.69,3.31-2.37-.32-4.32-2.19-4.79-3.83-.76-2.67-.26-4.94,1.42-6.73,2.27-2.42,5.83-2.37,8.05.33Z"/>
+    <path fill="currentColor" d="M596.81,29.02c6.2,2.6,8.87,10.23,5.92,12.99-.82.77-2.7,1.1-3.81.49-6.25-3.41-7.31-11.5-4.91-13.26.5-.37,2.2-.47,2.8-.22Z"/>
+    <path fill="currentColor" d="M575.34,45c-1.45,1.32-3.9,1.25-5.5.4-1.37-.73-2.63-2.28-3.11-4.09-.72-2.67.01-5.72,2.5-7.02,2.14-1.13,4.37.02,5.89,1.62,2.34,2.47,3.15,6.44.24,9.09Z"/>
+    <path fill="currentColor" d="M580.55,82.33c-2.26,2.22-5.17,2.94-7.96,1.67-2.26-1.03-4.08-3.37-4.19-6.38-.09-2.63,1.07-5.03,2.87-6.52,2-1.65,4.63-2.07,7.21-1.1,2.39.91,3.81,3.2,4.26,5.28.56,2.62-.21,5.09-2.19,7.03ZM577.27,82.85l.16-3.78,3.78-.23.07-3.43-3.89-.09-.1-3.84-3.35-.04-.11,3.95-4,.07v3.45s4.05.02,4.05.02l.05,3.99,3.34-.06Z"/>
+    <path fill="currentColor" d="M562.64,113.99c-.31,2.93-2.97,4.33-5.15,4.55-2.6.26-5.27-.89-6.22-3.54-1.2-3.3,1.37-6.07,4.69-6.54s7.1,1.56,6.68,5.53Z"/>
+    <path fill="currentColor" d="M604.97,25.82c7.32,3.74,9.45,12.41,6.78,13.61-4.72,2.13-11.66-11.07-9.09-13.47.37-.35,1.81-.41,2.31-.15Z"/>
+    <path fill="currentColor" d="M543.67,76.95c.12,3.29-2.05,5.6-4.87,5.65-2.6.05-4.96-1.99-5.26-4.91s1.57-5.64,4.28-6.01c2.93-.4,5.73,1.84,5.86,5.27Z"/>
+    <path fill="currentColor" d="M543.14,98.46c-.58,1.48-2.35,2.65-3.55,2.77-3.58.36-6.65-2.79-6.31-6.34.16-1.64,1.67-3.53,3.59-4.04,1.77-.47,4,.5,5.02,1.56,1.48,1.54,2.16,3.75,1.25,6.06Z"/>
+    <path fill="currentColor" d="M618.97,36.98c2.74-2.58,10.67,14.18,6.35,16.53-3.05,1.66-9.24-13.81-6.35-16.53Z"/>
+    <path fill="currentColor" d="M592.98,120.74c1.84,1.82-1.73,7.99-8.13,9.02-.79.13-2.36-.47-2.83-.95-.54-.55-.66-2.16-.23-3,2.71-5.38,9.16-7.08,11.19-5.07Z"/>
+    <path fill="currentColor" d="M561.42,40.82c-.15,3.07-1.95,4.8-4.34,4.92s-4.38-1.46-4.77-4.18,1.03-5.97,4.06-6.33,5.19,2.63,5.04,5.58Z"/>
+    <path fill="currentColor" d="M577.7,126.8c-2.28,4.47-8.48,5.18-10.36,2.65-.6-.8-.61-2.79.02-3.68,2.98-4.21,8.86-4.28,10.42-1.74.35.56.25,2.13-.08,2.78Z"/>
+    <path fill="currentColor" d="M544.39,57.3c.17,2.01-.62,3.68-1.72,4.66-1.41,1.26-3.65,1.6-5.28.54-1.77-1.16-2.29-3.15-2-5.22.22-1.56,1.62-3.69,3.53-4.17,2.9-.72,5.21,1.08,5.46,4.19Z"/>
+    <path fill="currentColor" d="M605.73,119.12c-2.31,5.36-8.72,9.75-10.69,8.24-2.53-1.95,5.36-11.87,10.23-10.68.54.13.7,1.87.46,2.44Z"/>
+    <path fill="currentColor" d="M578.49,17.47c4.51,1.67,7.05,7.25,5.22,9.35-.53.6-2.21,1.1-3.05.77-5.29-2.05-6.69-8.37-4.52-9.94.42-.3,1.82-.38,2.35-.18Z"/>
+    <path fill="currentColor" d="M610.27,22.43c5.41,3.78,9.69,11.23,7.68,13.08s-10.2-8.51-9.61-12.9c.06-.44,1.56-.43,1.93-.17Z"/>
+    <path fill="currentColor" d="M593.8,25.26c-2.43,3.22-11.3-5.95-9.33-9.67,1.49-2.8,12.18,5.89,9.33,9.67Z"/>
+    <path fill="currentColor" d="M543.91,114.57c-.24,1.47-2.15,2.56-3.27,2.6-1.57.06-3.18-.46-4.46-1.55s-1.91-3.38-1.26-4.73c.79-1.64,2.69-2.47,4.56-2.07,2.6.55,4.99,2.47,4.44,5.75Z"/>
+    <path fill="currentColor" d="M572.33,24.56c.23,1.63-.64,3.02-1.76,3.68-.85.49-2.58.23-3.57-.53-2.14-1.65-2.87-4.33-2.17-6.89.38-1.39,2.03-2.31,3.47-1.68,2.04.9,3.67,2.88,4.03,5.43Z"/>
+    <path fill="currentColor" d="M560.2,129.74c-2.22,1.58-4.63,1.54-6.75.3-.7-.42-1.55-1.85-1.6-2.61-.07-.89.79-2.43,1.71-2.99,1.9-1.14,4.32-1.09,6.23-.18.73.35,1.67,1.72,1.79,2.43.14.8-.57,2.47-1.38,3.05Z"/>
+    <path fill="currentColor" d="M590.85,12.64c6.9.45,12.54,9.53,10.56,10.33-3.15,1.27-10.13-5.56-10.56-10.33Z"/>
+    <path fill="currentColor" d="M544.44,42.93c-.85.92-2.25,1.43-3.25,1.35-.89-.07-2.26-1.19-2.55-2.29-.77-2.89,1.01-6.37,4.25-6.29,1.28.03,2.68,1.9,2.83,2.95.17,1.22-.23,3.13-1.28,4.27Z"/>
+    <path fill="currentColor" d="M524.74,74.52c.44,2.64-1.08,5.07-3.64,4.93-1.15-.06-2.65-1.49-3.03-2.46-.51-1.3-.33-3.44.64-4.68.69-.88,2.44-1.22,3.56-.95,1.01.24,2.21,1.61,2.47,3.16Z"/>
+    <path fill="currentColor" d="M604.66,124.92c.09-2.92,1.94-5,3.53-7.01,1.87-2.37,3.41-4.17,6.71-5.39l-.53,3.58,5.68-6.78c-1.44,3.68-4.04,6.39-6.32,9.43l-.82-.95c-.39-.45-3.71,5.77-8.26,7.12Z"/>
+    <path fill="currentColor" d="M523.38,97.48c-2.05,1.66-4.49.13-5.45-1.83-.84-1.71-.88-4.25,1.62-5.29,1.35-.56,3.54.72,4.19,1.86.86,1.5,1.33,3.89-.36,5.26Z"/>
+    <path fill="currentColor" d="M559.81,24.11c.03,1.32-.41,2.72-1.02,3.38-.55.59-2.47,1.02-3.17.59-1.56-.96-2.13-2.5-2.09-3.98s.84-3.6,2.44-3.98c2.23-.53,3.79,1.64,3.84,3.99Z"/>
+    <path fill="currentColor" d="M595.16,10.24c4.22.17,10.38,5.58,11.38,9.05.85,2.94-8.75-2.89-11.38-9.05Z"/>
+    <path fill="currentColor" d="M526.9,55.42c.3,2.65-1.75,5.16-4.21,4.41-2.3-.69-2.52-3.6-1.3-5.49.61-.94,1.9-1.77,2.87-1.73,1.31.05,2.47,1.23,2.64,2.81Z"/>
+    <path fill="currentColor" d="M545.06,127.47c-.18,2.8-3.34,2.74-5.17,1.83s-3.42-2.69-1.9-4.69c.73-.96,3.05-.97,4.22-.52,1.07.41,2.96,1.82,2.85,3.39Z"/>
+    <path fill="currentColor" d="M577.51,138.63c-.32-.25-1.14-1.19-.9-1.47l1.05-1.21c2.12-2.45,5.46-4.47,8.88-3.04-1.84,3.5-5.2,5.4-9.03,5.71Z"/>
+    <path fill="currentColor" d="M573.23,135.3c.44,3.1-5.61,5.53-8.01,3.49-.3-.25-.15-1.27.09-1.76,1.14-2.38,5.95-4.08,7.92-1.73Z"/>
+    <path fill="currentColor" d="M628.57,48.66c-3.49-4.9-5.9-10.17-6.61-16.14,3.99,4.41,6.36,10.37,6.61,16.14Z"/>
+    <path fill="currentColor" d="M525.93,112.98c-.11.68-1.57,1.69-2.15,1.56-.71-.15-1.87-.71-2.57-1.27-1.37-1.11-2.35-3.28-.72-4.73.79-.71,3.05-.22,3.99.6.82.7,1.73,2.19,1.45,3.84Z"/>
+    <path fill="currentColor" d="M620.61,31.24c-4.26-2.95-7.51-7.59-9.54-12.62,4.52,2.6,8.05,7.21,9.54,12.62Z"/>
+    <path fill="currentColor" d="M574.01,12.85c-3.35-.92-5.57-3.69-5.75-7.06,6.05.16,8.4,7.78,5.75,7.06Z"/>
+    <path fill="currentColor" d="M573.51,4.47c6.08.42,10.69,7.72,8.18,7.15-3.04-.69-6.98-3.71-8.18-7.15Z"/>
+    <path fill="currentColor" d="M596.86,130.25c-2.52,3.08-6.05,6.01-10.3,6.66,1.36-3.29,8.07-8.47,10.3-6.66Z"/>
+    <path fill="currentColor" d="M559.82,137c.21,2.06-2,2.6-3.25,2.65s-3.57-.35-3.43-2.4c.08-1.13,2.01-2.09,3.03-2.15,1.13-.07,3.5.48,3.65,1.91Z"/>
+    <path fill="currentColor" d="M547.42,21.92c.82,2.41-.83,4.93-3.11,4.9-.74-.01-1.84-1.58-1.74-2.27.29-1.98,1.36-3.72,2.99-4.11.54-.13,1.64.85,1.86,1.49Z"/>
+    <path fill="currentColor" d="M577.42,3.09c3.47-.13,9.2,3.52,10.39,6.09.8,1.73-6.77-1.51-10.39-6.09Z"/>
+    <path fill="currentColor" d="M597.45,7.66c3.33.89,9.73,5.22,11.01,8.82-4.38-2.01-7.83-4.84-11.01-8.82Z"/>
+    <path fill="currentColor" d="M566.66,11.53c0,.66-.54,1.78-.93,1.75s-1.35-.24-1.73-.48c-1.68-1.05-3.1-4.46-1.33-5.98,1.81-.08,4.03,2.5,4,4.71Z"/>
+    <path fill="currentColor" d="M530.28,36.46c.55.7.24,2.73-.29,3.51-.47.69-2.08,1.69-2.92,1.32-1.97-.88-1.36-3.29-.27-4.59.8-.95,2.25-1.8,3.48-.23Z"/>
+    <path fill="currentColor" d="M591.24,7.29c-3.91-.43-7.64-3-11.19-5.83,4.03.55,8.11,2.25,11.19,5.83Z"/>
+    <path fill="currentColor" d="M529.13,126.47c-.26,1.51-2.46.9-3.37.29-.84-.57-2.08-2.39-1.11-3.16,1.48-1.17,4.82.92,4.48,2.88Z"/>
+    <path fill="currentColor" d="M556.31,12.94c-.89.13-1.69-1.87-1.61-2.76.08-.8.67-2.5,1.69-2.59.74-.06,1.66,1.55,1.8,2.28.19.99.09,2.78-1.88,3.07Z"/>
+    <path fill="currentColor" d="M546.64,137.88c.09.89-2.28,1.13-3.2.7s-2.06-1.51-2.01-2.55c1.39-1.36,4.92-.98,5.21,1.85Z"/>
+    <path fill="currentColor" d="M604.52,126.67c-2.54,3.23-5.88,5.52-9.73,7.41,2.73-3.12,5.65-5.69,9.73-7.41Z"/>
+    <path fill="currentColor" d="M592.03,4.46c-3.29-.44-6.67-2.12-9.97-4.46,3.51.64,6.77,1.93,9.97,4.46Z"/>
+    <path fill="currentColor" d="M506.71,93.29c-.83.45-2.32-.41-2.45-1.08-.18-.91,0-2.14.59-3.1.68.29,1.61.87,2.03,1.27.49.47.45,2.57-.17,2.91Z"/>
+    <path fill="currentColor" d="M506.34,74.52c-.72.23-1.91-1.24-1.9-1.88s.61-2.03,1.37-2.33c.56-.23,1.68.92,1.86,1.49.23.73-.11,2.34-1.33,2.72Z"/>
+    <path fill="currentColor" d="M535.8,22.05c-.27,1.42-1.51,2.55-2.6,2.07-.79-.35-.02-2.44.66-2.84l1.09-.64c.31-.18.9,1.05.84,1.41Z"/>
+    <path fill="currentColor" d="M567.89,142.34c-1.02,1.59-3.15,2.2-5.42,1.66,1.2-1.58,2.9-2.29,5.42-1.66Z"/>
+    <path fill="currentColor" d="M577.25,140.8c-1.92,1.81-4.12,2.4-6.73,2.61,1.77-1.71,4.11-2.59,6.73-2.61Z"/>
+    <path fill="currentColor" d="M509.31,55.31c-.46,0-1.13-1.5-.95-1.9.23-.5,1.14-1.37,1.75-1.45.5-.06,1.08,1.36,1,1.86s-1.04,1.5-1.79,1.49Z"/>
+    <path fill="currentColor" d="M548.18,11.76c-1.35-.52-.07-3.7,1.36-3.59,1.03.44.55,3.45-1.36,3.59Z"/>
+  </g>
+  <g>
+    <path fill="currentColor" d="M34.3,84.34c0,2.61-.48,4.94-1.44,6.98-.96,2.04-2.3,3.77-4.01,5.19-1.71,1.42-3.72,2.49-6.03,3.21-2.31.72-4.8,1.08-7.48,1.08-1.87,0-3.6-.16-5.19-.47-1.59-.32-3.02-.7-4.27-1.16s-2.3-.93-3.15-1.42c-.85-.49-1.44-.91-1.77-1.25-.33-.34-.58-.78-.73-1.31-.16-.53-.24-1.24-.24-2.13,0-.63.03-1.16.09-1.57.06-.42.14-.75.26-1.01s.26-.44.43-.54c.17-.1.37-.15.6-.15.4,0,.97.24,1.7.73s1.67,1.02,2.82,1.59c1.15.58,2.54,1.11,4.16,1.62,1.62.5,3.5.75,5.62.75,1.61,0,3.08-.21,4.42-.65,1.34-.43,2.48-1.04,3.45-1.83.96-.79,1.7-1.76,2.22-2.91.52-1.15.78-2.46.78-3.92,0-1.58-.36-2.93-1.08-4.05-.72-1.12-1.67-2.1-2.84-2.95-1.18-.85-2.52-1.62-4.03-2.33-1.51-.7-3.05-1.42-4.63-2.15-1.58-.73-3.12-1.54-4.61-2.43-1.49-.89-2.83-1.94-4.01-3.15-1.18-1.21-2.13-2.62-2.87-4.24-.73-1.62-1.1-3.57-1.1-5.84s.42-4.4,1.27-6.23c.85-1.82,2.02-3.35,3.53-4.59,1.51-1.23,3.3-2.18,5.39-2.82,2.08-.65,4.33-.97,6.74-.97,1.23,0,2.48.11,3.73.32,1.25.22,2.43.5,3.53.86,1.11.36,2.09.76,2.95,1.21.86.45,1.43.8,1.7,1.08.27.27.45.49.54.65.09.16.16.36.22.6.06.24.1.54.13.88.03.34.04.79.04,1.34s-.02.98-.06,1.38c-.04.4-.11.74-.19,1.01-.09.27-.21.47-.37.6-.16.13-.34.19-.54.19-.32,0-.81-.2-1.49-.6-.68-.4-1.5-.85-2.48-1.36-.98-.5-2.13-.96-3.47-1.38-1.34-.42-2.84-.62-4.5-.62-1.55,0-2.9.21-4.05.62-1.15.42-2.1.97-2.84,1.66-.75.69-1.31,1.51-1.68,2.46-.37.95-.56,1.95-.56,3.02,0,1.55.36,2.89,1.08,4.01.72,1.12,1.67,2.11,2.87,2.97,1.19.86,2.55,1.65,4.07,2.37,1.52.72,3.07,1.44,4.65,2.18,1.58.73,3.13,1.54,4.65,2.41,1.52.88,2.88,1.91,4.07,3.1,1.19,1.19,2.15,2.6,2.89,4.22s1.1,3.54,1.1,5.75Z"/>
+    <path fill="currentColor" d="M97.64,98.34c-.11.4-.29.73-.52.97-.23.24-.55.43-.95.56-.4.13-.9.22-1.49.28-.59.06-1.31.09-2.18.09s-1.64-.03-2.26-.09c-.62-.06-1.13-.15-1.53-.28-.4-.13-.7-.32-.9-.56-.2-.24-.36-.57-.47-.97l-11.68-42.1h-.09l-10.77,42.1c-.09.4-.23.73-.43.97-.2.24-.49.43-.86.56-.37.13-.85.22-1.44.28-.59.06-1.34.09-2.26.09s-1.74-.03-2.37-.09c-.63-.06-1.15-.15-1.55-.28-.4-.13-.71-.32-.93-.56-.22-.24-.37-.57-.45-.97l-14.74-51.49c-.17-.66-.27-1.18-.28-1.55-.01-.37.1-.66.34-.86.24-.2.64-.33,1.19-.39.55-.06,1.28-.09,2.2-.09s1.59.02,2.11.06c.52.04.91.12,1.18.24.27.12.46.27.56.47.1.2.18.46.24.78l12.54,46.71h.04l11.89-46.62c.09-.32.19-.58.32-.8.13-.21.34-.38.62-.5.29-.11.7-.2,1.23-.26.53-.06,1.23-.09,2.09-.09.8,0,1.44.03,1.92.09.47.06.85.14,1.14.26.29.12.5.28.62.5.13.22.24.48.32.8l12.8,46.62h.09l12.28-46.66c.09-.29.17-.54.26-.75.09-.21.27-.38.54-.5.27-.11.66-.2,1.16-.26.5-.06,1.17-.09,2-.09s1.54.04,2.05.11c.5.07.87.21,1.1.41.23.2.34.49.32.86-.01.37-.09.89-.24,1.55l-14.78,51.45Z"/>
+    <path fill="currentColor" d="M130.17,98.86c0,.23-.06.43-.17.6-.12.17-.32.31-.6.41-.29.1-.67.19-1.14.26-.47.07-1.07.11-1.79.11s-1.28-.04-1.77-.11c-.49-.07-.88-.16-1.16-.26-.29-.1-.49-.24-.6-.41-.11-.17-.17-.37-.17-.6v-53.52c0-.23.06-.43.19-.6.13-.17.34-.31.65-.41s.69-.19,1.16-.26c.47-.07,1.04-.11,1.7-.11.72,0,1.31.04,1.79.11.47.07.85.16,1.14.26.29.1.49.24.6.41.11.17.17.37.17.6v53.52Z"/>
+    <path fill="currentColor" d="M174.94,84.34c0,2.61-.48,4.94-1.44,6.98-.96,2.04-2.3,3.77-4.01,5.19-1.71,1.42-3.72,2.49-6.03,3.21-2.31.72-4.8,1.08-7.48,1.08-1.87,0-3.6-.16-5.19-.47-1.59-.32-3.02-.7-4.27-1.16s-2.3-.93-3.15-1.42c-.85-.49-1.44-.91-1.77-1.25-.33-.34-.58-.78-.73-1.31-.16-.53-.24-1.24-.24-2.13,0-.63.03-1.16.09-1.57.06-.42.14-.75.26-1.01s.26-.44.43-.54c.17-.1.37-.15.6-.15.4,0,.97.24,1.7.73s1.67,1.02,2.82,1.59c1.15.58,2.54,1.11,4.16,1.62,1.62.5,3.5.75,5.62.75,1.61,0,3.08-.21,4.42-.65,1.34-.43,2.48-1.04,3.45-1.83.96-.79,1.7-1.76,2.22-2.91.52-1.15.78-2.46.78-3.92,0-1.58-.36-2.93-1.08-4.05-.72-1.12-1.67-2.1-2.84-2.95-1.18-.85-2.52-1.62-4.03-2.33-1.51-.7-3.05-1.42-4.63-2.15-1.58-.73-3.12-1.54-4.61-2.43-1.49-.89-2.83-1.94-4.01-3.15-1.18-1.21-2.13-2.62-2.87-4.24-.73-1.62-1.1-3.57-1.1-5.84s.42-4.4,1.27-6.23c.85-1.82,2.02-3.35,3.53-4.59,1.51-1.23,3.3-2.18,5.39-2.82,2.08-.65,4.33-.97,6.74-.97,1.23,0,2.48.11,3.73.32,1.25.22,2.43.5,3.53.86,1.11.36,2.09.76,2.95,1.21.86.45,1.43.8,1.7,1.08.27.27.45.49.54.65.09.16.16.36.22.6.06.24.1.54.13.88.03.34.04.79.04,1.34s-.02.98-.06,1.38c-.04.4-.11.74-.19,1.01-.09.27-.21.47-.37.6-.16.13-.34.19-.54.19-.32,0-.81-.2-1.49-.6-.68-.4-1.5-.85-2.48-1.36-.98-.5-2.13-.96-3.47-1.38-1.34-.42-2.84-.62-4.5-.62-1.55,0-2.9.21-4.05.62-1.15.42-2.1.97-2.84,1.66-.75.69-1.31,1.51-1.68,2.46-.37.95-.56,1.95-.56,3.02,0,1.55.36,2.89,1.08,4.01.72,1.12,1.67,2.11,2.87,2.97,1.19.86,2.55,1.65,4.07,2.37,1.52.72,3.07,1.44,4.65,2.18,1.58.73,3.13,1.54,4.65,2.41,1.52.88,2.88,1.91,4.07,3.1,1.19,1.19,2.15,2.6,2.89,4.22s1.1,3.54,1.1,5.75Z"/>
+    <path fill="currentColor" d="M215.49,84.34c0,2.61-.48,4.94-1.44,6.98-.96,2.04-2.3,3.77-4.01,5.19-1.71,1.42-3.72,2.49-6.03,3.21-2.31.72-4.8,1.08-7.48,1.08-1.87,0-3.6-.16-5.19-.47-1.59-.32-3.02-.7-4.27-1.16s-2.3-.93-3.15-1.42c-.85-.49-1.44-.91-1.77-1.25-.33-.34-.58-.78-.73-1.31-.16-.53-.24-1.24-.24-2.13,0-.63.03-1.16.09-1.57.06-.42.14-.75.26-1.01s.26-.44.43-.54c.17-.1.37-.15.6-.15.4,0,.97.24,1.7.73s1.67,1.02,2.82,1.59c1.15.58,2.54,1.11,4.16,1.62,1.62.5,3.5.75,5.62.75,1.61,0,3.08-.21,4.42-.65,1.34-.43,2.48-1.04,3.45-1.83.96-.79,1.7-1.76,2.22-2.91.52-1.15.78-2.46.78-3.92,0-1.58-.36-2.93-1.08-4.05-.72-1.12-1.67-2.1-2.84-2.95-1.18-.85-2.52-1.62-4.03-2.33-1.51-.7-3.05-1.42-4.63-2.15-1.58-.73-3.12-1.54-4.61-2.43-1.49-.89-2.83-1.94-4.01-3.15-1.18-1.21-2.13-2.62-2.87-4.24-.73-1.62-1.1-3.57-1.1-5.84s.42-4.4,1.27-6.23c.85-1.82,2.02-3.35,3.53-4.59,1.51-1.23,3.3-2.18,5.39-2.82,2.08-.65,4.33-.97,6.74-.97,1.23,0,2.48.11,3.73.32,1.25.22,2.43.5,3.53.86,1.11.36,2.09.76,2.95,1.21.86.45,1.43.8,1.7,1.08.27.27.45.49.54.65.09.16.16.36.22.6.06.24.1.54.13.88.03.34.04.79.04,1.34s-.02.98-.06,1.38c-.04.4-.11.74-.19,1.01-.09.27-.21.47-.37.6-.16.13-.34.19-.54.19-.32,0-.81-.2-1.49-.6-.68-.4-1.5-.85-2.48-1.36-.98-.5-2.13-.96-3.47-1.38-1.34-.42-2.84-.62-4.5-.62-1.55,0-2.9.21-4.05.62-1.15.42-2.1.97-2.84,1.66-.75.69-1.31,1.51-1.68,2.46-.37.95-.56,1.95-.56,3.02,0,1.55.36,2.89,1.08,4.01.72,1.12,1.67,2.11,2.87,2.97,1.19.86,2.55,1.65,4.07,2.37,1.52.72,3.07,1.44,4.65,2.18,1.58.73,3.13,1.54,4.65,2.41,1.52.88,2.88,1.91,4.07,3.1,1.19,1.19,2.15,2.6,2.89,4.22s1.1,3.54,1.1,5.75Z"/>
+    <path fill="currentColor" d="M233.5,98.86c0,.23-.06.43-.17.6-.12.17-.32.31-.6.41-.29.1-.67.19-1.14.26-.47.07-1.07.11-1.79.11s-1.28-.04-1.77-.11c-.49-.07-.88-.16-1.16-.26-.29-.1-.49-.24-.6-.41-.11-.17-.17-.37-.17-.6v-53.52c0-.23.06-.43.19-.6.13-.17.34-.31.65-.41s.69-.19,1.16-.26c.47-.07,1.04-.11,1.7-.11.72,0,1.31.04,1.79.11.47.07.85.16,1.14.26.29.1.49.24.6.41.11.17.17.37.17.6v53.52Z"/>
+    <path fill="currentColor" d="M290.46,96.92c0,.58-.1,1.06-.29,1.46-.19.4-.45.73-.76.99-.31.26-.66.45-1.05.56-.39.11-.77.17-1.16.17h-2.45c-.77,0-1.45-.08-2.03-.24-.58-.16-1.13-.45-1.65-.86-.52-.42-1.04-.98-1.56-1.7-.52-.72-1.07-1.64-1.65-2.76l-17.01-31.71c-.89-1.64-1.79-3.35-2.69-5.15-.9-1.79-1.74-3.54-2.52-5.24h-.09c.06,2.07.1,4.18.13,6.33.03,2.15.04,4.29.04,6.42v33.65c0,.2-.06.39-.18.58-.12.19-.33.33-.61.43s-.67.19-1.14.26c-.47.07-1.07.11-1.8.11s-1.33-.04-1.8-.11c-.47-.07-.84-.16-1.11-.26-.27-.1-.47-.24-.59-.43-.12-.19-.18-.38-.18-.58v-51.45c0-1.15.33-1.97.98-2.46s1.36-.73,2.13-.73h3.65c.86,0,1.58.07,2.16.21.58.14,1.1.38,1.56.71.46.33.9.79,1.33,1.38.43.59.88,1.33,1.35,2.22l13.08,24.47c.81,1.49,1.58,2.95,2.33,4.37.75,1.42,1.47,2.82,2.17,4.2.69,1.38,1.38,2.74,2.06,4.07.68,1.34,1.35,2.68,2.02,4.03h.04c-.06-2.27-.09-4.63-.11-7.09-.01-2.46-.02-4.82-.02-7.09v-30.25c0-.2.06-.39.18-.56.12-.17.33-.32.61-.45.29-.13.67-.22,1.14-.28.47-.06,1.08-.09,1.84-.09.67,0,1.24.03,1.73.09.48.06.86.15,1.14.28.27.13.47.28.59.45.12.17.18.36.18.56v51.45Z"/>
+    <path fill="currentColor" d="M340.23,47.41c0,.55-.03,1.02-.09,1.42s-.15.73-.28.97c-.13.24-.29.42-.47.54-.19.12-.4.17-.62.17h-15.68v48.35c0,.23-.06.43-.17.6-.12.17-.32.31-.6.41s-.67.19-1.14.26c-.47.07-1.07.11-1.79.11s-1.28-.04-1.77-.11c-.49-.07-.88-.16-1.16-.26s-.49-.24-.6-.41c-.12-.17-.17-.37-.17-.6v-48.35h-15.68c-.23,0-.44-.06-.62-.17-.19-.11-.34-.29-.45-.54-.12-.24-.21-.57-.28-.97-.07-.4-.11-.88-.11-1.42s.04-1.03.11-1.44c.07-.42.17-.75.28-1.01.11-.26.27-.45.45-.56.19-.11.39-.17.62-.17h38.78c.23,0,.44.06.62.17.19.12.34.3.47.56.13.26.22.6.28,1.01.06.42.09.9.09,1.44Z"/>
+    <path fill="currentColor" d="M379.31,96.92c0,.52-.03.97-.09,1.36s-.16.71-.3.97-.31.45-.5.56c-.19.11-.4.17-.62.17h-26.76c-.66,0-1.29-.22-1.88-.67s-.88-1.23-.88-2.35v-49.72c0-1.12.29-1.9.88-2.35s1.21-.67,1.88-.67h26.46c.23,0,.44.06.62.17.19.12.34.3.45.56.12.26.21.58.28.97.07.39.11.87.11,1.44,0,.52-.04.97-.11,1.36-.07.39-.17.7-.28.95-.11.25-.27.42-.45.54-.19.12-.4.17-.62.17h-21.8v17.49h18.7c.23,0,.44.06.62.19.19.13.34.31.47.54.13.23.22.55.28.95.06.4.09.88.09,1.42s-.03.96-.09,1.34c-.06.37-.15.67-.28.91-.13.23-.29.39-.47.5s-.39.15-.62.15h-18.7v19.95h22.1c.23,0,.44.06.62.17.19.12.35.29.5.54.14.25.24.56.3.95s.09.87.09,1.44Z"/>
+    <path fill="currentColor" d="M420.29,96.75c0,.58-.03,1.06-.09,1.44-.06.39-.15.72-.28.99-.13.27-.29.47-.47.6-.19.13-.41.19-.67.19h-24.65c-.66,0-1.29-.22-1.87-.67s-.88-1.23-.88-2.35v-51.62c0-.23.06-.43.17-.6.11-.17.32-.31.6-.41.29-.1.67-.19,1.16-.26.49-.07,1.08-.11,1.77-.11s1.31.04,1.79.11c.47.07.85.16,1.14.26s.49.24.6.41c.11.17.17.37.17.6v48.22h19.99c.26,0,.48.06.67.19.19.13.34.32.47.56.13.24.22.57.28.97.06.4.09.89.09,1.46Z"/>
+    <path fill="currentColor" d="M457.39,96.75c0,.58-.03,1.06-.09,1.44-.06.39-.15.72-.28.99-.13.27-.29.47-.47.6-.19.13-.41.19-.67.19h-24.65c-.66,0-1.29-.22-1.87-.67-.59-.45-.88-1.23-.88-2.35v-51.62c0-.23.06-.43.17-.6.11-.17.32-.31.6-.41s.67-.19,1.16-.26c.49-.07,1.08-.11,1.77-.11s1.31.04,1.79.11c.47.07.85.16,1.14.26s.49.24.6.41c.11.17.17.37.17.6v48.22h19.99c.26,0,.48.06.67.19.19.13.34.32.47.56.13.24.22.57.28.97.06.4.09.89.09,1.46Z"/>
+  </g>
+</symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+      </symbol>
+      <symbol id="i-mappin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+      </symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 9a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v1a2 2 0 0 0 0 4v1a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-1a2 2 0 0 0 0-4z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
+      </symbol>
+      <symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/>
+      </symbol>
+      <symbol id="i-trending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+      </symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+      </symbol>
+      <symbol id="i-drone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="6" height="6" rx="1"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l2 2"/><path d="M17 7l-2 2"/><path d="M7 17l2-2"/><path d="M17 17l-2-2"/>
+      </symbol>
+      <symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>
+      </symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 14v4"/><path d="M11 10v8"/><path d="M15 6v12"/><path d="M19 2v16"/>
+      </symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+      </symbol>
+      <symbol id="i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+      </symbol>
+      <symbol id="i-hero-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Mockup badge -->
+  <div class="mockup-banner">Mockup · Swissintell 2026</div>
+
+  <!-- ── TOPBAR ── -->
+  <div class="topbar">
+    <div class="container">
+      <span class="topbar-left">
+        <svg class="icon-sm" style="stroke:currentColor"><use href="#i-mappin"/></svg>
+        EPFL Innovation Park, Lausanne · info@swissintell.org
+      </span>
+      <div class="lang-switcher">
+        <a href="#" class="active">EN</a>
+        <a href="#">FR</a>
+        <a href="#">DE</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo" aria-label="Swissintell">
+        <svg class="logo-svg" fill="currentColor" aria-hidden="true"><use href="#i-swissintell-logo"/></svg>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Press Review</a></li>
+        <li><a href="#">Publications</a></li>
+        <li><a href="#">Membership</a></li>
+        <li><a href="#">Sponsorship</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#" class="btn-ghost">
+          <svg class="icon-sm" style="stroke:currentColor"><use href="#i-lock"/></svg>
+          Members Login
+        </a>
+        <a href="#" class="btn-primary">Become a Member</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-photo" aria-hidden="true"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-radar" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <!-- Crosshair lines -->
+        <line class="cross-line" x1="200" y1="20" x2="200" y2="380"/>
+        <line class="cross-line" x1="20" y1="200" x2="380" y2="200"/>
+        <line class="cross-line" x1="60" y1="60" x2="340" y2="340"/>
+        <line class="cross-line" x1="340" y1="60" x2="60" y2="340"/>
+        <!-- Concentric rings -->
+        <circle class="ring" cx="200" cy="200" r="60"/>
+        <circle class="ring" cx="200" cy="200" r="110"/>
+        <circle class="ring" cx="200" cy="200" r="160"/>
+        <circle class="ring" cx="200" cy="200" r="180"/>
+        <!-- Dashed outermost ring -->
+        <circle class="ring-dashed" cx="200" cy="200" r="195"/>
+        <!-- Data points -->
+        <circle class="radar-dot" cx="200" cy="200" r="4"/>
+        <circle class="radar-dot" cx="260" cy="155" r="3"/>
+        <circle class="radar-dot" cx="140" cy="240" r="3"/>
+        <circle class="radar-dot" cx="310" cy="230" r="2.5"/>
+        <circle class="radar-dot" cx="115" cy="145" r="2.5"/>
+        <circle class="radar-dot" cx="235" cy="310" r="2.5"/>
+      </svg>
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Swiss Intelligence Community · Since 2006</div>
+        <h1>The reference network for<br /><em>intelligence professionals</em><br />in Switzerland</h1>
+        <p>A nonprofit association of 350+ senior professionals in strategic intelligence, cybersecurity, geopolitics and competitive intelligence. Based at EPFL Innovation Park.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary">
+            Become a Member
+            <svg class="icon-sm" style="stroke:currentColor"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a href="#" class="btn-ghost">
+            <svg class="icon-sm" style="stroke:currentColor"><use href="#i-calendar"/></svg>
+            Upcoming Events
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- ── STATS BAR ── -->
+  <div class="stats-bar">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">20<span>+</span></div>
+        <div class="stat-label">Years of history</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">350<span>+</span></div>
+        <div class="stat-label">Active members</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50<span>+</span></div>
+        <div class="stat-label">Events organized</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Languages · EN / FR / DE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── UPCOMING EVENTS ── -->
+  <section class="events-section">
+    <div class="container">
+      <div class="section-row section-header">
+        <div>
+          <div class="label">Agenda</div>
+          <h2>Upcoming Events</h2>
+          <p>Exclusive talks, workshops and networking sessions for members.</p>
+        </div>
+        <a href="#" class="btn-ghost-light">
+          View all events
+          <svg class="icon-sm" style="stroke:currentColor"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
+      <div class="events-grid">
+
+        <!-- Featured event -->
+        <div class="event-card featured">
+          <div class="event-card-img" style="background-image: linear-gradient(135deg, rgba(30,42,80,.35), rgba(58,16,16,.55)), url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80');">
+            <svg class="event-icon-overlay" style="stroke:currentColor" fill="none"><use href="#i-hero-shield"/></svg>
+            <div class="event-tag">Featured</div>
+          </div>
+          <div class="event-card-body">
+            <div class="event-date">Thursday 8 May 2025 · 18:30</div>
+            <h3>JVeille — Intelligence Festival 2025</h3>
+            <p>Annual gathering of the Swiss intelligence community. Panel discussions, workshops and networking dinner. Keynotes by leading experts in strategic intelligence and geopolitics.</p>
+            <div class="event-meta">
+              <span><svg class="icon-sm" style="stroke:currentColor"><use href="#i-mappin"/></svg> EPFL, Lausanne</span>
+              <span class="event-meta-sep">·</span>
+              <span><svg class="icon-sm" style="stroke:currentColor"><use href="#i-ticket"/></svg> Members &amp; Public</span>
+              <a href="#">Register now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event cards -->
+        <div class="event-card">
+          <div class="event-card-img" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80');">
+            <svg class="event-icon-overlay" style="stroke:currentColor" fill="none"><use href="#i-shield"/></svg>
+            <div class="event-tag">Cyber</div>
+          </div>
+          <div class="event-card-body">
+            <div class="event-date">Tue 20 May · 17:00</div>
+            <h3>Cybersecurity &amp; Critical Infrastructure</h3>
+            <p>Expert roundtable on threats to Swiss digital infrastructure.</p>
+            <div class="event-meta">
+              <span><svg class="icon-sm" style="stroke:currentColor"><use href="#i-mappin"/></svg> Bern</span>
+              <span class="event-meta-sep">·</span>
+              <span><svg class="icon-sm" style="stroke:currentColor"><use href="#i-lock"/></svg> Members only</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-card-img" style="background-image: url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=900&q=80');">
+            <svg class="event-icon-overlay" style="stroke:currentColor" fill="none"><use href="#i-globe"/></svg>
+            <div class="event-tag">Geopolitics</div>
+          </div>
+          <div class="event-card-body">
+            <div class="event-date">Wed 4 Jun · 18:00</div>
+            <h3>Geopolitical Intelligence: Central Asia Update</h3>
+            <p>Briefing on regional dynamics and economic intelligence implications.</p>
+            <div class="event-meta">
+              <span><svg class="icon-sm" style="stroke:currentColor"><use href="#i-mappin"/></svg> Geneva</span>
+              <span class="event-meta-sep">·</span>
+              <span><svg class="icon-sm" style="stroke:currentColor"><use href="#i-lock"/></svg> Members only</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-card-img" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80');">
+            <svg class="event-icon-overlay" style="stroke:currentColor" fill="none"><use href="#i-chart"/></svg>
+            <div class="event-tag">Competitive Intel</div>
+          </div>
+          <div class="event-card-body">
+            <div class="event-date">Thu 12 Jun · 17:30</div>
+            <h3>Open Source Intelligence (OSINT) Workshop</h3>
+            <p>Hands-on session on modern OSINT tools and methodologies.</p>
+            <div class="event-meta">
+              <span><svg class="icon-sm" style="stroke:currentColor"><use href="#i-mappin"/></svg> Zurich</span>
+              <span class="event-meta-sep">·</span>
+              <span><svg class="icon-sm" style="stroke:currentColor"><use href="#i-ticket"/></svg> Public</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THEMATIC VERTICALS ── -->
+  <section class="verticals-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="label">Content Areas</div>
+        <h2>Intelligence Verticals</h2>
+        <p>Curated press reviews and publications across 8 strategic domains.</p>
+      </div>
+      <div class="verticals-grid">
+        <div class="vertical-item">
+          <div class="vertical-icon"><svg fill="none" stroke="currentColor"><use href="#i-shield"/></svg></div>
+          <div>
+            <div class="vertical-name">Cybersecurity</div>
+            <div class="vertical-count">142 articles</div>
+          </div>
+        </div>
+        <div class="vertical-item">
+          <div class="vertical-icon"><svg fill="none" stroke="currentColor"><use href="#i-globe"/></svg></div>
+          <div>
+            <div class="vertical-name">Geopolitics</div>
+            <div class="vertical-count">218 articles</div>
+          </div>
+        </div>
+        <div class="vertical-item">
+          <div class="vertical-icon"><svg fill="none" stroke="currentColor"><use href="#i-cpu"/></svg></div>
+          <div>
+            <div class="vertical-name">Technology &amp; AI</div>
+            <div class="vertical-count">95 articles</div>
+          </div>
+        </div>
+        <div class="vertical-item">
+          <div class="vertical-icon"><svg fill="none" stroke="currentColor"><use href="#i-factory"/></svg></div>
+          <div>
+            <div class="vertical-name">Industry 4.0</div>
+            <div class="vertical-count">67 articles</div>
+          </div>
+        </div>
+        <div class="vertical-item">
+          <div class="vertical-icon"><svg fill="none" stroke="currentColor"><use href="#i-trending"/></svg></div>
+          <div>
+            <div class="vertical-name">Economic Intelligence</div>
+            <div class="vertical-count">183 articles</div>
+          </div>
+        </div>
+        <div class="vertical-item">
+          <div class="vertical-icon"><svg fill="none" stroke="currentColor"><use href="#i-scale"/></svg></div>
+          <div>
+            <div class="vertical-name">Data Protection</div>
+            <div class="vertical-count">54 articles</div>
+          </div>
+        </div>
+        <div class="vertical-item">
+          <div class="vertical-icon"><svg fill="none" stroke="currentColor"><use href="#i-drone"/></svg></div>
+          <div>
+            <div class="vertical-name">Defense &amp; Drones</div>
+            <div class="vertical-count">41 articles</div>
+          </div>
+        </div>
+        <div class="vertical-item">
+          <div class="vertical-icon"><svg fill="none" stroke="currentColor"><use href="#i-lightbulb"/></svg></div>
+          <div>
+            <div class="vertical-name">Competitive Intelligence</div>
+            <div class="vertical-count">79 articles</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MEMBERS AREA ── -->
+  <section class="members-section">
+    <div class="container">
+      <div class="members-inner">
+        <div class="members-text">
+          <div class="label">Exclusive Access</div>
+          <h2>The Members Area — <em>real premium</em></h2>
+          <p>A private space for Swissintell members: exclusive publications, a filterable directory of 350+ professionals, private archives and early event registration.</p>
+          <ul class="members-perks">
+            <li><div class="perk-dot"><svg fill="none" stroke="currentColor"><use href="#i-check"/></svg></div>Private archive of publications since 2013</li>
+            <li><div class="perk-dot"><svg fill="none" stroke="currentColor"><use href="#i-check"/></svg></div>Member directory filterable by expertise and region</li>
+            <li><div class="perk-dot"><svg fill="none" stroke="currentColor"><use href="#i-check"/></svg></div>Downloadable strategic intelligence reports</li>
+            <li><div class="perk-dot"><svg fill="none" stroke="currentColor"><use href="#i-check"/></svg></div>Priority access and discounts on all events</li>
+            <li><div class="perk-dot"><svg fill="none" stroke="currentColor"><use href="#i-check"/></svg></div>Exclusive newsletter and community updates</li>
+          </ul>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+            <a href="#" class="btn-primary">Become a Member</a>
+            <a href="#" class="btn-ghost">
+              Member Login
+              <svg class="icon-sm" style="stroke:currentColor"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="members-card">
+          <div class="members-card-photo">
+            <span class="members-card-photo-label">Members Portal · Live</span>
+          </div>
+          <div class="members-card-inner">
+          <div class="members-card-head">
+            <h3>Private Resources</h3>
+            <span class="price-badge">CHF 150 / year</span>
+          </div>
+          <div class="resource-list">
+            <div class="resource-item">
+              <span class="resource-icon"><svg fill="none" stroke="currentColor"><use href="#i-doc"/></svg></span>
+              <div>
+                <strong>Swissintell Annual Report 2025</strong>
+                <span>PDF · 28 pages · Members only</span>
+              </div>
+              <div class="lock-overlay"><svg fill="none" stroke="currentColor"><use href="#i-lock"/></svg></div>
+            </div>
+            <div class="resource-item">
+              <span class="resource-icon"><svg fill="none" stroke="currentColor"><use href="#i-chart"/></svg></span>
+              <div>
+                <strong>Intelligence Digest Q1 2025</strong>
+                <span>PDF · 15 pages · Members only</span>
+              </div>
+              <div class="lock-overlay"><svg fill="none" stroke="currentColor"><use href="#i-lock"/></svg></div>
+            </div>
+            <div class="resource-item">
+              <span class="resource-icon"><svg fill="none" stroke="currentColor"><use href="#i-mic"/></svg></span>
+              <div>
+                <strong>JVeille 2024 — Session recordings</strong>
+                <span>Video · 3h 40min · Members only</span>
+              </div>
+              <div class="lock-overlay"><svg fill="none" stroke="currentColor"><use href="#i-lock"/></svg></div>
+            </div>
+            <div class="resource-item">
+              <span class="resource-icon"><svg fill="none" stroke="currentColor"><use href="#i-users"/></svg></span>
+              <div>
+                <strong>Member Directory 2025</strong>
+                <span>350+ professionals · Searchable</span>
+              </div>
+              <div class="lock-overlay"><svg fill="none" stroke="currentColor"><use href="#i-lock"/></svg></div>
+            </div>
+          </div>
+          <a href="#" class="btn-primary" style="width:100%;justify-content:center;">
+            Login to access
+            <svg class="icon-sm" style="stroke:currentColor"><use href="#i-arrow-right"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRESS REVIEW ── -->
+  <section class="press-section">
+    <div class="container">
+      <div class="section-row section-header">
+        <div>
+          <div class="label">Press Review</div>
+          <h2>Latest Intelligence Briefings</h2>
+          <p>Curated articles and analysis from Swissintell editors.</p>
+        </div>
+        <a href="#" class="btn-ghost-light">
+          View all
+          <svg class="icon-sm" style="stroke:currentColor"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
+      <div class="press-grid">
+        <div class="press-main">
+          <div class="press-item">
+            <div class="press-tag-col"><span class="press-tag">Cyber</span></div>
+            <div class="press-thumb" style="background-image: url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=400&q=80');"></div>
+            <div class="press-body">
+              <h4>Switzerland's New Cybersecurity Strategy: Implications for the Private Sector</h4>
+              <p>The Federal Council's updated framework introduces new obligations for critical infrastructure operators...</p>
+              <div class="press-date">12 April 2025 · Reuters / Le Temps</div>
+            </div>
+          </div>
+          <div class="press-item">
+            <div class="press-tag-col"><span class="press-tag tag-geo">Geopolitics</span></div>
+            <div class="press-thumb" style="background-image: url('https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=400&q=80');"></div>
+            <div class="press-body">
+              <h4>The New Intelligence Landscape in the Western Balkans</h4>
+              <p>A comprehensive analysis of shifting alliances and intelligence dynamics following recent developments...</p>
+              <div class="press-date">9 April 2025 · Foreign Policy</div>
+            </div>
+          </div>
+          <div class="press-item">
+            <div class="press-tag-col"><span class="press-tag tag-econ">Econ. Intel</span></div>
+            <div class="press-thumb" style="background-image: url('https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=400&q=80');"></div>
+            <div class="press-body">
+              <h4>Supply Chain Intelligence: How Swiss Firms Are Adapting to Geopolitical Risk</h4>
+              <p>Companies are investing in structured intelligence functions to anticipate disruptions before they materialize...</p>
+              <div class="press-date">5 April 2025 · NZZ am Sonntag</div>
+            </div>
+          </div>
+          <div class="press-item">
+            <div class="press-tag-col"><span class="press-tag tag-tech">Tech &amp; AI</span></div>
+            <div class="press-thumb" style="background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80');"></div>
+            <div class="press-body">
+              <h4>Generative AI in Intelligence Workflows: Opportunities and Red Flags</h4>
+              <p>An analytical piece on how AI-assisted tooling is reshaping the daily workflows of intelligence analysts...</p>
+              <div class="press-date">2 April 2025 · MIT Technology Review</div>
+            </div>
+          </div>
+        </div>
+        <div class="press-sidebar">
+          <h3>Topics</h3>
+          <div class="sidebar-topics">
+            <a href="#" class="topic-link">Cybersecurity <span class="topic-count">142</span></a>
+            <a href="#" class="topic-link">Geopolitics <span class="topic-count">218</span></a>
+            <a href="#" class="topic-link">Economic Intelligence <span class="topic-count">183</span></a>
+            <a href="#" class="topic-link">Technology &amp; AI <span class="topic-count">95</span></a>
+            <a href="#" class="topic-link">Industry 4.0 <span class="topic-count">67</span></a>
+            <a href="#" class="topic-link">Competitive Intel <span class="topic-count">79</span></a>
+            <a href="#" class="topic-link">Data Protection <span class="topic-count">54</span></a>
+            <a href="#" class="topic-link">Defense &amp; Drones <span class="topic-count">41</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER ── -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <div class="label">Stay informed</div>
+          <h3>Intelligence Digest — Weekly Briefing</h3>
+          <p>Curated intelligence news, upcoming events and community updates. No noise.</p>
+        </div>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="your@email.com" />
+          <button class="btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PARTNERS ── -->
+  <section class="partners-section">
+    <div class="container">
+      <h4>Institutional partners &amp; sponsors</h4>
+      <div class="partners-row">
+        <div class="partner-logo">EPFL</div>
+        <div class="partner-logo">Infomaniak</div>
+        <div class="partner-logo">Swiss Post</div>
+        <div class="partner-logo">Swisscom</div>
+        <div class="partner-logo">SECO</div>
+        <div class="partner-logo">Partner 6</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo logo-footer" aria-label="Swissintell">
+            <svg class="logo-svg" fill="currentColor" aria-hidden="true"><use href="#i-swissintell-logo"/></svg>
+          </a>
+          <p>The reference association for the Swiss intelligence community. Nonprofit, founded in 2006. Based at EPFL Innovation Park, Lausanne.</p>
+          <div class="social-links" style="margin-top:1.25rem;">
+            <a href="#" class="social-link" aria-label="LinkedIn"><svg fill="none" stroke="currentColor"><use href="#i-linkedin"/></svg></a>
+            <a href="#" class="social-link" aria-label="X"><svg fill="none" stroke="currentColor"><use href="#i-x"/></svg></a>
+            <a href="#" class="social-link" aria-label="RSS"><svg fill="none" stroke="currentColor"><use href="#i-rss"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Association</h5>
+          <ul class="footer-links">
+            <li><a href="#">About Swissintell</a></li>
+            <li><a href="#">Board &amp; Team</a></li>
+            <li><a href="#">Membership</a></li>
+            <li><a href="#">Sponsorship</a></li>
+            <li><a href="#">Annual Reports</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Content</h5>
+          <ul class="footer-links">
+            <li><a href="#">Press Review</a></li>
+            <li><a href="#">Publications</a></li>
+            <li><a href="#">Events Archive</a></li>
+            <li><a href="#">Podcast</a></li>
+            <li><a href="#">Newsletter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul class="footer-links">
+            <li><a href="#">info@swissintell.org</a></li>
+            <li><a href="#">EPFL Innovation Park</a></li>
+            <li><a href="#">1015 Lausanne</a></li>
+            <li style="margin-top:.75rem;"><a href="#">Legal Notice</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Swissintell · Association suisse d'intelligence économique</span>
+        <span>Designed by Nico · Swiss Intelligence Community</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
